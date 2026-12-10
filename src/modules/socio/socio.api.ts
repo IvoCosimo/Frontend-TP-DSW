@@ -1,11 +1,18 @@
 import api from '../../shared/lib/axios'
-import type { ApiResponse, Client, Course, Inscription, Sport, Fee } from '../../shared/types'
+import type { ApiResponse, Client, Course, Inscription, Sport, Fee, CheckoutPreference } from '../../shared/types'
 
 export const getInscriptionsByClient = (clientId: number) =>
   api.get<ApiResponse<Inscription[]>>(`/inscriptions?clientId=${clientId}`)
 
 export const getFeesByClient = (clientId: number) =>
   api.get<ApiResponse<Fee[]>>(`/fees?clientId=${clientId}`)
+
+// Pago de cuotas con MercadoPago Checkout Pro
+export const createFeeCheckout = (feeId: number) =>
+  api.post<ApiResponse<CheckoutPreference>>(`/payments/checkout/${feeId}`)
+
+export const syncFeePayment = (feeId: number, paymentId?: string) =>
+  api.post<ApiResponse<Fee>>(`/payments/sync/${feeId}`, { paymentId })
 
 export const updateClientProfile = (id: number, data: Partial<Client>) =>
   api.put<ApiResponse<Client>>(`/clients/${id}`, data)

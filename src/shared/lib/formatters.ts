@@ -33,7 +33,7 @@ export function formatSchedule(days: string[], startTime: string, endTime: strin
   return `${days.join(' y ')} de ${startTime} a ${endTime}`
 }
 
-export function formatDate(dateString?: string, fallback = '—'): string {
+export function formatDate(dateString?: string | null, fallback = '—'): string {
   if (!dateString) return fallback
   const parts = dateString.split('T')[0].split('-')
   if (parts.length === 3) {

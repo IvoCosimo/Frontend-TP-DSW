@@ -101,7 +101,16 @@ export interface Fee {
   total: number
   paid: boolean
   generated_at?: string
+  paid_at?: string | null
+  payment_id?: string | null
+  payment_status?: string | null
+  payment_preference_id?: string | null
   details?: FeeDetail[] | null
+}
+
+export interface CheckoutPreference {
+  preferenceId: string | null
+  initPoint: string
 }
 
 export interface ApiResponse<T> {
