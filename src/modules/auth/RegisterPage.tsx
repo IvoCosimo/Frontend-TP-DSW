@@ -63,10 +63,17 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 py-8">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950 py-8">
+      <div
+        className="absolute inset-0 bg-cover bg-center scale-105 blur-[2px]"
+        style={{ backgroundImage: "url('/Stadium.jpeg')" }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-0 bg-slate-950/60" aria-hidden="true" />
+
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white p-8 rounded-lg shadow-md w-full max-w-md space-y-4"
+        className="relative z-10 bg-white p-8 rounded-lg shadow-2xl w-full max-w-md space-y-4"
         noValidate
       >
         <h1 className="text-2xl font-bold text-center">Crear cuenta</h1>

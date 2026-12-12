@@ -21,7 +21,14 @@ export default function MenuSocio() {
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-blue-600 text-white mb-10 shadow-sm px-6 h-14 flex items-center justify-between">
-        <span className="font-semibold tracking-wide">Club Deportivo</span>
+        <div className="flex items-center gap-2">
+          <img
+            src="/Logo.png"
+            alt="Escudo Club Atlético Cruz del Sur"
+            className="h-8 w-auto"
+          />
+          <span className="font-semibold tracking-wide">Club Atlético Cruz del Sur</span>
+        </div>
         <button
           onClick={handleLogout}
           className="text-xs sm:text-sm bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 rounded-md transition"
