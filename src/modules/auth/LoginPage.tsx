@@ -61,8 +61,9 @@ export default function LoginPage() {
         )}
 
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
+          <label htmlFor="login-email" className="block text-sm font-medium mb-1">Email</label>
           <input
+            id="login-email"
             type="email"
             className="w-full border rounded px-3 py-2"
             {...register('email', {
@@ -79,9 +80,10 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Contraseña</label>
+          <label htmlFor="login-password" className="block text-sm font-medium mb-1">Contraseña</label>
           <div className="relative">
             <input
+              id="login-password"
               type={mostrarPassword ? 'text' : 'password'}
               className="w-full border rounded px-3 py-2 pr-10"
               {...register('password', {
