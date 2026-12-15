@@ -18,10 +18,13 @@
 
 ### Descripción 
 
-Gestión de socios, deportes y eventos de un club deportivo. Los socios podrán manejar sus datos personales, inscripciones a deportes, pagos de cuotas y compra de entradas para eventos deportivos. 
+Sistema web para la gestión integral de socios, deportes, cursos y cuotas de un club deportivo.  
+Los administradores pueden gestionar deportes, historial de precios, cuota base, dictados de cursos y usuarios. Los socios pueden gestionar sus datos personales, inscribirse a cursos deportivos disponibles, consultar el detalle de sus cuotas mensuales y abonarlas online mediante la integración con **Mercado Pago**.
+
+*(La gestión de eventos deportivos y compra de entradas queda registrada como mejora futura / issue adicional).*
 
 ### Modelo
-![Modelo de Dominio](./ModeloDominio/MD-ClubDeportivo.png)
+![Modelo de Datos](./assets/ModeloDatos.png)
 
 ## Alcance Funcional
 
@@ -30,18 +33,18 @@ Gestión de socios, deportes y eventos de un club deportivo. Los socios podrán 
 Regularidad:
 |Req|Detalle|
 |:-|:-|
-|CRUD simple|1. CRUD Deporte<br>2. CRUD Usuario|
-|CRUD dependiente|1. CRUD Dictado_Deporte {depende de} CRUD Deporte|
-|Listado<br>+<br>detalle| 1. Listado de dictado de deportes filtrado por deporte y/o precio. Muestra el nombre, cupo, precio => detalle Dictado_Deporte<br>|
-|CUU/Epic|1. Inscripción a deporte|
+|CRUD simple|1. CRUD Deporte (`Sport`)<br>2. CRUD Usuario (`Client`)|
+|CRUD dependiente|1. CRUD Curso (`Course`) {depende de} CRUD Deporte (`Sport`)|
+|Listado<br>+<br>detalle| 1. Listado de cursos filtrado por deporte y/o precio. Muestra deporte, profesor, días, horarios, cupo y precio => detalle de `Course`<br>|
+|CUU/Epic|1. Inscripción a deporte (`Insription`)|
 
 <br>
 
 Adicionales para Aprobación:
 |Req|Detalle|
 |:-|:-|
-|CRUD |1. CRUD Deporte<br>2. CRUD Dictado_Deporte<br>3. CRUD Pago<br>4. CRUD Precio<br>5. CRUD Usuario <br>6. CRUD Precio_Cuota|
-|CUU/Epic|1. Inscripción a deporte<br>2. Pago de cuota de socio|
+|CRUD |1. CRUD Deporte (`Sport`)<br>2. CRUD Curso (`Course`)<br>3. CRUD Precio de Deporte (`Price`)<br>4. CRUD Usuario (`Client`)<br>5. CRUD Cuota Base (`BaseQuota`)<br>6. Gestión de Cuotas (`Fee`) y módulo de Pagos (`Payment` con Mercado Pago)|
+|CUU/Epic|1. Inscripción a curso deportivo con control de cupo<br>2. Generación y pago de cuota mensual de socio (cuota base + cursos inscriptos)|
 
 
 ### Alcance Adicional Voluntario
@@ -52,7 +55,6 @@ Adicionales para Aprobación:
 |:-|:-|
 |Listados |1. Listado de eventos disponibles => detalle Evento <br>2. Listado de entradas compradas => detalle Entrada|
 |CUU/Epic|1. Adquisión de entradas|
-|Otros|1. |
 
 
 
